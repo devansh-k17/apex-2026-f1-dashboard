@@ -1,0 +1,66 @@
+<!doctype html>
+<!-- DEV-ONLY -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>APEX Racing · 2026 Formula 1 Career Game</title>
+<meta name="description" content="APEX Racing: a 2D Formula 1-inspired racing and career game built on the real 2026 season.">
+<meta name="theme-color" content="#0b0b0f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,600;1,700;1,900&display=swap">
+<link rel="stylesheet" href="css/game.css?v=13">
+</head>
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#home" aria-label="APEX Racing home">
+        <span class="brand-mark"></span>
+        <span><span class="brand-name">APEX <b>RACING</b></span><br><span class="brand-sub">2026 · Formula career</span></span>
+      </a>
+      <div class="ctx" id="ctx"></div>
+    </div>
+    <nav class="nav" id="nav" aria-label="Main"></nav>
+  </header>
+  <main id="view"><div class="loading">Loading…</div></main>
+</div>
+<div id="modal-root"></div>
+<div class="toasts" id="toasts"></div>
+<noscript><p style="padding:20px">APEX Racing needs JavaScript.</p></noscript>
+
+<!-- core -->
+<script src="js/core/util.js?v=13"></script>
+<script src="js/core/input.js?v=13"></script>
+<script src="js/core/audio.js?v=13"></script>
+<!-- data (real 2026) -->
+<script src="js/data/rules.js?v=13"></script>
+<script src="js/data/real2026.js?v=13"></script>
+<script src="js/data/teams.js?v=13"></script>
+<script src="js/data/drivers.js?v=13"></script>
+<script src="js/data/circuits.js?v=13"></script>
+<script src="js/data/track-geo.js?v=13"></script>
+<!-- racing engine -->
+<script src="js/race/track.js?v=13"></script>
+<script src="js/race/car.js?v=13"></script>
+<script src="js/race/carart.js?v=13"></script>
+<script src="js/race/ai.js?v=13"></script>
+<script src="js/race/session.js?v=13"></script>
+<script src="js/race/render.js?v=13"></script>
+<script src="js/race/hud.js?v=13"></script>
+<script src="js/race/raceview.js?v=13"></script>
+<!-- game systems -->
+<script src="js/game/sim.js?v=13"></script>
+<script src="js/game/season.js?v=13"></script>
+<script src="js/game/career.js?v=13"></script>
+<script src="js/game/progress.js?v=13"></script>
+<script src="js/game/weekend.js?v=13"></script>
+<!-- interface -->
+<script src="js/ui/app.js?v=13"></script>
+<script src="js/ui/screens.js?v=13"></script>
+<script>
+  window.addEventListener('DOMContentLoaded', function () { APEX.App.start(); });
+</script>
+</body>
+</html>

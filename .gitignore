@@ -1,0 +1,15 @@
+# OS clutter
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# Local secrets, if any are ever added
+.env
+.env.*
+
+# Claude Code local-only settings
+.claude/settings.local.json
