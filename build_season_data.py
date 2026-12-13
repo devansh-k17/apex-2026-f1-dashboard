@@ -4,8 +4,9 @@
     python build_season_data.py                    # Jolpica only -> season-data.json
     python build_season_data.py --fastf1           # + track outlines, corners, lap length,
                                                    #   team colours, median race laps
-    python build_season_data.py --embed index.html # also write apex-2026.html with the
-                                                   #   data pasted over /*SEASON_DATA*/
+    python build_season_data.py --embed template.html  # also write index.html (the page that
+                                                       #   is deployed) with the data pasted
+                                                       #   over /*SEASON_DATA*/ in template.html
 
 Nothing is estimated: anything a source does not provide is written as null.
 """
@@ -220,7 +221,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--fastf1", action="store_true", help="add FastF1 circuit/pace data")
     ap.add_argument("--cache", default="ff1cache", help="FastF1 cache folder")
-    ap.add_argument("--embed", metavar="INDEX_HTML", help="write apex-2026.html with the data embedded")
+    ap.add_argument("--embed", metavar="TEMPLATE_HTML", help="write index.html: TEMPLATE_HTML with the data embedded")
     args = ap.parse_args()
 
     build()
@@ -243,9 +244,9 @@ def main():
         if "/*SEASON_DATA*/" not in html:
             raise SystemExit(f"{args.embed} has no /*SEASON_DATA*/ marker")
         blob = json.dumps(out, separators=(",", ":")).replace("</", "<\\/")
-        with open("apex-2026.html", "w", encoding="utf-8") as f:
+        with open("index.html", "w", encoding="utf-8") as f:
             f.write(html.replace("/*SEASON_DATA*/", blob, 1))
-        print("wrote apex-2026.html")
+        print("wrote index.html")
 
     missing = [t["id"] for t in teams.values() if not t["colour"]]
     if missing:
